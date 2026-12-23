@@ -10,6 +10,7 @@ import { Icon } from "./Icon";
 import { NameForm } from "./NameForm";
 import { emailToLogin } from "@/lib/login";
 import { Poster } from "./Poster";
+import { PushCard } from "./PushCard";
 
 export function ProfileView() {
   const { entries } = useStore();
@@ -196,9 +197,7 @@ export function ProfileView() {
           )}
           <section className={card}>
             <h2 className="mb-2 text-lg font-extrabold">Уведомления</h2>
-            <p className="text-sm leading-relaxed text-muted">
-              Подписки на {all.filter((e) => e.notify).length} сериал(ов) сохранены. Сообщения о новых сезонах в WhatsApp и Telegram включатся на следующем этапе.
-            </p>
+            <PushCard follows={all.filter((e) => e.notify).length} />
           </section>
         </aside>
       </div>

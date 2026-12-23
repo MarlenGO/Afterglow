@@ -38,6 +38,11 @@ async function tmdb<T>(path: string, params: Record<string, string | number | un
   return (await res.json()) as T;
 }
 
+/** Свежие данные сериала без кэша — для ежедневной проверки новых сезонов. */
+export async function getTvFresh(id: number) {
+  return tmdb<TvDetails>(`/tv/${id}`);
+}
+
 /* ---------- Типы ответов (только нужные поля) ---------- */
 
 export type Genre = { id: number; name: string };

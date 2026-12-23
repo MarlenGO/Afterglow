@@ -4,6 +4,7 @@ import { useState } from "react";
 import { formatDate } from "@/lib/media";
 import { actions, useEntry, watchedEpisodes, type Meta } from "@/lib/store";
 import { Icon } from "./Icon";
+import { PushCard } from "./PushCard";
 
 export type SeasonData = {
   n: number;
@@ -113,9 +114,14 @@ export function NotifyToggle({ meta, hint }: { meta: Meta; hint: string }) {
           <span className={`absolute top-[3px] size-5 rounded-full bg-white transition-all ${on ? "left-[21px]" : "left-[3px]"}`} />
         </span>
       </button>
-      <p className="mt-3 border-t border-line pt-3 text-xs leading-relaxed text-muted">
-        Сообщения в WhatsApp и Telegram заработают на следующем этапе, когда появятся аккаунты. Подписка уже сохраняется.
-      </p>
+      {on && (
+        <div className="mt-3 border-t border-line pt-3 text-xs leading-relaxed text-muted">
+          Пришлю уведомление на телефон, когда анонсируют или выпустят новый сезон.
+          <div className="mt-2 empty:hidden">
+            <PushCard compact />
+          </div>
+        </div>
+      )}
     </section>
   );
 }
